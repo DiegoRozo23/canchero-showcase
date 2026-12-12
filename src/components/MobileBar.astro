@@ -1,0 +1,15 @@
+---
+// Barra CTA fija solo en móvil: CTA visible sin zoom, siempre a un tap.
+---
+
+<div data-mobile-bar class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 backdrop-blur md:hidden" role="region" aria-label="Empezar con Canchero">
+  <div class="flex items-center justify-between gap-3 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+    <p class="min-w-0">
+      <span class="block text-sm font-extrabold leading-tight">7 días gratis</span>
+      <span class="block text-xs text-muted">Sin tarjeta · Cancela cuando quieras</span>
+    </p>
+    <a href="#precios" data-analytics="cta_click" data-analytics-location="mobile_bar" data-analytics-label="Empezar gratis" class="inline-flex min-h-12 shrink-0 items-center rounded-[12px] bg-primary px-5 py-3 font-bold text-black hover:bg-primary-hover transition-colors">
+      Empezar gratis
+    </a>
+  </div>
+</div>

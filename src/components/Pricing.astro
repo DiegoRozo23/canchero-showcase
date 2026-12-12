@@ -1,0 +1,110 @@
+---
+import { PLANS, annualTotalCOP, formatCOP, monthlyEquivalentCOP } from "../lib/pricing";
+import { withBase } from "../config";
+
+const fmt = formatCOP;
+---
+
+<section id="precios" class="scroll-mt-20 border-y border-line bg-surface/50">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+    <div class="text-center">
+      <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Menos de lo que cuesta <span class="text-primary">perder un turno</span></h2>
+      <p class="mx-auto mt-3 max-w-xl text-muted">Una hora vacía vale más que esto.</p>
+
+      <div class="mt-7 inline-flex items-center rounded-full border border-line bg-bg p-1" role="group" aria-label="Periodo de facturación">
+        <button type="button" id="billing-monthly" class="billing-btn rounded-full bg-primary px-4 py-2 text-sm font-bold text-black" aria-pressed="true">Mensual</button>
+        <button type="button" id="billing-annual" class="billing-btn rounded-full px-4 py-2 text-sm font-bold text-muted" aria-pressed="false">
+          Anual <span class="ml-1 rounded-full bg-primary-soft px-1.5 py-0.5 text-[11px] font-bold text-primary">−20%</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-10 grid items-stretch gap-5 lg:grid-cols-3">
+      {
+        PLANS.map((plan) => (
+          <article
+            class:list={[
+              "relative flex flex-col rounded-2xl border p-6",
+              plan.featured ? "border-primary bg-bg shadow-xl shadow-primary/10 lg:scale-[1.03]" : "border-line bg-bg",
+            ]}
+          >
+            {plan.featured && (
+              <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-1 text-xs font-black text-black">Más popular</span>
+            )}
+            <h3 class="text-lg font-extrabold">{plan.name}</h3>
+            <p class="mt-1 text-sm text-muted">{plan.tagline}</p>
+            <p class="mt-5">
+              <span class="price-monthly tabular text-4xl font-black tracking-tight">{fmt(plan.monthlyCOP)}</span>
+              <span class="price-annual hidden tabular text-4xl font-black tracking-tight">{fmt(monthlyEquivalentCOP(plan, "annual"))}</span>
+              <span class="text-sm text-muted"> /mes</span>
+            </p>
+            <p class="price-annual-note hidden mt-1 text-xs text-muted">
+              <span class="tabular font-semibold text-ink">{fmt(annualTotalCOP(plan.monthlyCOP))}</span> al año
+            </p>
+            <ul class="mt-6 flex flex-1 flex-wrap content-start gap-1.5">
+              {plan.features.map((f) => (
+                <li class="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2.5 py-1 text-xs font-bold text-muted">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <a
+              href={`${withBase("/checkout")}?plan=${plan.id}&billing=monthly`}
+              data-checkout-link
+              data-analytics="plan_select"
+              data-analytics-plan={plan.id}
+              data-plan={plan.id}
+              class:list={[
+                "mt-7 inline-flex justify-center rounded-[12px] px-5 py-3 font-bold transition-colors",
+                plan.featured ? "bg-primary text-black hover:bg-primary-hover" : "border border-line hover:border-primary hover:text-primary",
+              ]}
+            >
+              Elegir {plan.name}
+            </a>
+          </article>
+        ))
+      }
+    </div>
+
+    <ul class="mt-8 flex flex-wrap items-center justify-center gap-2" aria-label="Incluido en todos los planes">
+      {
+        ["7 días gratis", "Sin tarjeta", "Cancela cuando quieras", "Soporte en español"].map((chip) => (
+          <li class="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg px-3 py-1.5 text-xs font-bold">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" /></svg>
+            {chip}
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm text-muted">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-primary" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="M9 11.5l2 2 4-4"/></svg>
+      <span>COP, sin IVA · <strong class="text-ink">Garantía 7 días</strong></span>
+    </p>
+  </div>
+</section>
+
+<script is:inline>
+  const btnM = document.getElementById("billing-monthly");
+  const btnA = document.getElementById("billing-annual");
+  function setBilling(annual) {
+    document.querySelectorAll(".price-monthly").forEach((el) => el.classList.toggle("hidden", annual));
+    document.querySelectorAll(".price-monthly-note").forEach((el) => el.classList.toggle("hidden", annual));
+    document.querySelectorAll(".price-annual").forEach((el) => el.classList.toggle("hidden", !annual));
+    document.querySelectorAll(".price-annual-note").forEach((el) => el.classList.toggle("hidden", !annual));
+    btnM.classList.toggle("bg-primary", !annual);
+    btnM.classList.toggle("text-black", !annual);
+    btnM.classList.toggle("text-muted", annual);
+    btnA.classList.toggle("bg-primary", annual);
+    btnA.classList.toggle("text-black", annual);
+    btnA.classList.toggle("text-muted", !annual);
+    btnM.setAttribute("aria-pressed", String(!annual));
+    btnA.setAttribute("aria-pressed", String(annual));
+    document.querySelectorAll("[data-checkout-link]").forEach((a) => {
+      a.href = "/checkout?plan=" + a.dataset.plan + "&billing=" + (annual ? "annual" : "monthly");
+    });
+  }
+  btnM?.addEventListener("click", () => setBilling(false));
+  btnA?.addEventListener("click", () => setBilling(true));
+</script>

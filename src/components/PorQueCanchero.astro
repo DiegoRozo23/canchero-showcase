@@ -1,0 +1,44 @@
+---
+import { PLANS, formatCOP } from "../lib/pricing";
+
+// Por qué Canchero: 3 diferenciales frente al software de club genérico (sin nombrar competidores).
+// El precio del plan Starter viene de la fuente de verdad de precios (PLANS).
+const starterPrice = formatCOP(PLANS[0].monthlyCOP).replace("$", "").trim();
+
+const diferenciales = [
+  {
+    title: "Cobras y gestionas por WhatsApp",
+    line: "Sin app nueva ni capacitación.",
+    icon: '<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/>',
+  },
+  {
+    title: "Precio en pesos, hecho para Colombia",
+    line: `Desde COP ${starterPrice}/mes.`,
+    icon: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/>',
+  },
+  {
+    title: "Hablas con el bot como con un empleado",
+    line: "Agenda, caja, recordatorios y adelantos desde el chat.",
+    icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
+  },
+];
+---
+
+<section id="por-que-canchero" class="scroll-mt-20">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+    <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Hecho para tu complejo, <span class="text-muted">no para un club de Europa</span></h2>
+    <div class="mt-10 grid gap-4 md:grid-cols-3">
+      {
+        diferenciales.map((d) => (
+          <article class="group rounded-2xl border border-line bg-surface p-6 text-center transition-colors hover:border-primary/60 hover:bg-surface-2">
+            <span class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-primary-soft text-primary transition-transform group-hover:scale-110" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" set:html={d.icon} />
+            </span>
+            <h3 class="mt-4 text-lg font-extrabold">{d.title}</h3>
+            <p class="mt-1.5 text-sm leading-snug text-muted">{d.line}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

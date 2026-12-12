@@ -1,0 +1,30 @@
+---
+const faqs = [
+  { q: "¿Puedo probarlo antes de pagar?", a: "Sí: 7 días gratis, sin tarjeta. Activas tu complejo hoy y cancelas cuando quieras." },
+  { q: "¿Funciona en el celular?", a: "Sí, desde el navegador. Tus clientes reservan desde su WhatsApp." },
+  { q: "¿Cuánto tarda en quedar listo?", a: "El mismo día: minutos. Cargas canchas y conectas tu WhatsApp." },
+  { q: "¿Cómo empiezo a cargar mis horarios?", a: "Empiezas cargando tus canchas, horarios y precios; en minutos ya puedes crear turnos." },
+  { q: "¿Necesito descargar algo?", a: "No. Nada que instalar: agenda en la nube, acceso inmediato." },
+  { q: "¿Puedo cancelar cuando quiera?", a: "Sí. Sin permanencia; acceso hasta el fin del periodo pagado." },
+  { q: "¿Cómo cobro los adelantos?", a: "Link de pago (tarjeta o PSE). El 2% aplica solo en Pro/Enterprise al cobrar." },
+];
+---
+
+<section id="faq" class="scroll-mt-20 border-t border-line bg-surface/50">
+  <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:py-20">
+    <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Preguntas frecuentes</h2>
+    <div class="mt-8 divide-y divide-line rounded-2xl border border-line bg-bg">
+      {
+        faqs.map((f) => (
+          <details class="group px-5 py-4" data-analytics="faq_open" data-analytics-question={f.q}>
+            <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-4 font-bold">
+              {f.q}
+              <span class="shrink-0 text-primary transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-1 text-sm leading-relaxed text-muted">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

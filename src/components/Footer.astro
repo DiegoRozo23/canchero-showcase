@@ -1,0 +1,53 @@
+---
+import { siteConfig, trialMicrocopy, withBase } from "../config";
+import Logo from "./Logo.astro";
+---
+
+<section aria-labelledby="cta-final" class="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 lg:py-20">
+  <h2 id="cta-final" class="mx-auto max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl">
+    Deja el cuaderno. <span class="text-primary">Llena la cancha.</span>
+  </h2>
+  <div class="mt-8 flex flex-wrap justify-center gap-3">
+    <a href={withBase("/#precios")} data-analytics="cta_click" data-analytics-location="footer" data-analytics-label="Empezar 7 días gratis" class="inline-flex min-h-12 items-center rounded-[12px] bg-primary px-6 py-3.5 font-bold text-black hover:bg-primary-hover transition-colors">Empezar 7 días gratis</a>
+    <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" data-analytics="whatsapp_click" class="inline-flex min-h-12 items-center rounded-[12px] border border-line px-6 py-3.5 font-bold hover:border-primary hover:text-primary transition-colors">
+      Escríbenos por WhatsApp
+    </a>
+  </div>
+  <p class="mt-4 text-sm text-muted">{trialMicrocopy}</p>
+</section>
+
+<footer class="border-t border-line bg-surface/60">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-4">
+    <div>
+      <Logo size={32} />
+      <p class="mt-3 text-sm text-muted">Reservas y cobros por WhatsApp.</p>
+    </div>
+    <nav aria-label="Producto">
+      <h3 class="text-sm font-bold uppercase tracking-wider text-muted">Producto</h3>
+      <ul class="mt-3 space-y-2.5 text-sm">
+        <li><a href={withBase("/#producto")} class="hover:text-primary">Producto</a></li>
+        <li><a href={withBase("/#recuperas")} class="hover:text-primary">Lo que recuperas</a></li>
+        <li><a href={siteConfig.demoUrl} target="_blank" rel="noopener noreferrer" data-analytics="demo_open" class="hover:text-primary">Demo</a></li>
+        <li><a href={withBase("/#precios")} class="hover:text-primary">Precios</a></li>
+        <li><a href={withBase("/#faq")} class="hover:text-primary">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Contacto">
+      <h3 class="text-sm font-bold uppercase tracking-wider text-muted">Contacto</h3>
+      <ul class="mt-3 space-y-2.5 text-sm">
+        <li><a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" data-analytics="whatsapp_click" class="hover:text-primary">WhatsApp</a></li>
+        <li><a href={`mailto:${siteConfig.email}`} class="hover:text-primary">{siteConfig.email}</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Legal">
+      <h3 class="text-sm font-bold uppercase tracking-wider text-muted">Legal</h3>
+      <ul class="mt-3 space-y-2.5 text-sm">
+        <li><a href={withBase("/terminos")} class="hover:text-primary">Términos</a></li>
+        <li><a href={withBase("/privacidad")} class="hover:text-primary">Privacidad</a></li>
+        <li><a href={withBase("/cookies")} class="hover:text-primary">Cookies</a></li>
+        <li><a href={withBase("/reembolsos")} class="hover:text-primary">Reembolsos</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="border-t border-line py-5 text-center text-xs text-muted">© 2026 Canchero</div>
+</footer>

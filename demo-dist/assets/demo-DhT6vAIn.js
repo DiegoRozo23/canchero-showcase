@@ -1,0 +1,1 @@
+var e=`/demo`,t=`canchaos-demo-v1`,n=`Empezar ahora`,r=`https://diegorozo23.github.io/canchero-showcase/#precios`?.trim()||`/sign-in`;export{t as i,r as n,e as r,n as t};

@@ -1,0 +1,1 @@
+import{_ as e,c as t}from"./button-Bpvn7hbE.js";var n=e();function r({fixed:e,className:r,fluid:i,...a}){return(0,n.jsx)(`main`,{id:`content`,tabIndex:-1,"data-layout":e?`fixed`:`auto`,className:t(`px-4 py-6`,e&&`flex grow flex-col overflow-hidden`,!i&&`@7xl/content:mx-auto @7xl/content:w-full @7xl/content:max-w-7xl`,r),...a})}export{r as t};

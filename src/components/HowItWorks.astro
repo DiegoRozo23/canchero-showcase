@@ -1,0 +1,32 @@
+---
+const steps = [
+  { n: "1", title: "Crea tu complejo", desc: "Canchas y precios", icon: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>' },
+  { n: "2", title: "Conecta WhatsApp", desc: "Atiende solo", icon: '<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/>' },
+  { n: "3", title: "Mira la plata", desc: "Caja diaria", icon: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>' },
+];
+---
+
+<section class="scroll-mt-20">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+    <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">En <span class="text-muted">3 pasos</span></h2>
+    <ol class="mt-10 grid gap-5 md:grid-cols-3">
+      {
+        steps.map((s, i) => (
+          <li class="relative rounded-2xl border border-line bg-surface p-6 text-center">
+            <span class="tabular absolute left-4 top-4 grid h-7 w-7 place-items-center rounded-full bg-primary text-sm font-black text-black" aria-hidden="true">{s.n}</span>
+            {i < steps.length - 1 && (
+              <span class="absolute -right-3.5 top-1/2 z-10 hidden h-7 w-7 -translate-y-1/2 place-items-center rounded-full border border-primary/50 bg-bg text-primary md:grid" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </span>
+            )}
+            <span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-primary-soft text-primary" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" set:html={s.icon} />
+            </span>
+            <h3 class="mt-4 text-lg font-extrabold">{s.title}</h3>
+            <p class="mt-1 text-sm text-muted">{s.desc}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

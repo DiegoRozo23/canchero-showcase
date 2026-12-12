@@ -1,0 +1,66 @@
+---
+/**
+ * Banner de consentimiento de analytics. Empieza oculto (hidden): el script
+ * solo lo muestra si no hay preferencia guardada en localStorage. Aceptar
+ * guarda la preferencia e inicializa el provider (carga su script); rechazar
+ * guarda la preferencia y `track` queda no-op.
+ */
+import { withBase } from "../config";
+---
+
+<div
+  id="consent-banner"
+  data-analytics-consent-banner
+  hidden
+  class="fixed inset-x-0 bottom-0 z-50 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6"
+  role="region"
+  aria-label="Cookies y analytics"
+>
+  <div
+    class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-4 shadow-xl"
+  >
+    <p class="text-sm text-muted">
+      ¿Aceptas analytics? Sin aceptar no se carga nada.
+      <a href={withBase("/cookies")} class="font-bold text-primary hover:underline">Cookies</a>
+    </p>
+    <div class="flex gap-2">
+      <button
+        type="button"
+        id="consent-reject"
+        class="inline-flex min-h-11 items-center rounded-[8px] border border-line px-4 py-2 text-sm font-semibold hover:border-primary hover:text-primary transition-colors"
+      >
+        Rechazar
+      </button>
+      <button
+        type="button"
+        id="consent-accept"
+        class="inline-flex min-h-11 items-center rounded-[8px] bg-primary px-4 py-2 text-sm font-bold text-black hover:bg-primary-hover transition-colors"
+      >
+        Aceptar
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import {
+    initAnalytics,
+    readConsentPreference,
+    shouldShowConsentBanner,
+    writeConsentPreference,
+  } from "../lib/analytics";
+
+  const banner = document.getElementById("consent-banner");
+  if (banner && shouldShowConsentBanner(readConsentPreference())) {
+    banner.hidden = false;
+  }
+  document.getElementById("consent-accept")?.addEventListener("click", () => {
+    writeConsentPreference("accepted");
+    if (banner) banner.hidden = true;
+    initAnalytics();
+  });
+  document.getElementById("consent-reject")?.addEventListener("click", () => {
+    writeConsentPreference("rejected");
+    if (banner) banner.hidden = true;
+  });
+</script>

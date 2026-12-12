@@ -1,0 +1,41 @@
+---
+// Mockup de chat de WhatsApp del bot: saludo → reserva → link de adelanto → confirmación → recordatorios 24 h / 1 h (CSS puro).
+const msgs = [
+  { from: "bot", text: "¡Hola! ¿Qué día y hora?" },
+  { from: "client", text: "Hoy 19:00, cancha 1" },
+  { from: "bot", text: "Hoy 19:00, Cancha 1. Paga el adelanto:", link: "Pagar adelanto $20.000" },
+  { from: "client", text: "Listo ✓" },
+  { from: "bot", text: "Confirmado ✓ Hoy 19:00, Cancha 1." },
+  { from: "bot", text: "Recordatorio 24 h antes: mañana 19:00." },
+  { from: "bot", text: "Recordatorio 1 h antes: hoy 19:00." },
+] as const;
+---
+
+<div
+  class="overflow-hidden rounded-2xl border border-line bg-surface shadow-xl shadow-black/40"
+  role="img"
+  aria-label="Chat de WhatsApp completo: el bot saluda, el cliente reserva, el bot envía el link del adelanto, confirma el turno y envía recordatorios 24 horas y 1 hora antes"
+>
+  <div class="flex items-center gap-3 border-b border-line px-4 py-3">
+    <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary text-sm font-black text-black" aria-hidden="true">C</span>
+    <div class="min-w-0">
+      <p class="truncate text-sm font-bold">Complejo Central</p>
+      <p class="flex items-center gap-1.5 text-xs text-muted"><span class="live-dot h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true"></span>En línea</p>
+    </div>
+  </div>
+  <div class="space-y-2.5 bg-bg/60 p-4">
+    {
+      msgs.map((m) => (
+        <div class:list={["max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-snug", m.from === "client" ? "ml-auto rounded-br-md bg-primary-soft" : "mr-auto rounded-bl-md border border-line bg-surface-2"]}>
+          <p>{m.text}</p>
+          {m.link && (
+            <span class="mt-2 flex items-center justify-center gap-1.5 rounded-[8px] bg-primary px-3 py-1.5 text-xs font-bold text-black">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              {m.link}
+            </span>
+          )}
+        </div>
+      ))
+    }
+  </div>
+</div>

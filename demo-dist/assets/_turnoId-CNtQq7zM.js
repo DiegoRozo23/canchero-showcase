@@ -1,0 +1,1 @@
+import{_ as e}from"./button-Bpvn7hbE.js";import{t}from"./agenda-BwBCXwSu.js";import{t as n}from"./_turnoId-CmW1hy1b.js";import{t as r}from"./page-shell-axSHGBwf.js";var i=e();function a(){let{turnoId:e}=n.useParams(),a=n.useNavigate();return(0,i.jsx)(r,{children:(0,i.jsx)(t,{turnoId:e,onCerrarTurno:()=>a({to:`/agenda`})})})}export{a as component};

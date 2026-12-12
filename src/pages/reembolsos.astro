@@ -1,0 +1,40 @@
+---
+import LegalLayout from "../components/LegalLayout.astro";
+import { provider, withBase } from "../config";
+---
+
+<LegalLayout
+  title="Política de reembolsos — Canchero"
+  description="Prueba gratuita de 7 días, cancelación en cualquier momento y reglas de reembolso del periodo no usado en Canchero."
+  path="/reembolsos"
+>
+  <h1 class="text-3xl font-extrabold">Política de reembolsos</h1>
+  <p class="mt-4 text-sm">Última actualización: diciembre de 2026.</p>
+
+  <h2>Prueba gratuita de 7 días</h2>
+  <ul>
+    <li>7 días gratis, sin tarjeta: no se realiza ningún cobro durante la prueba.</li>
+    <li>Si no contratas un plan al vencer la prueba, no se genera ningún cargo.</li>
+  </ul>
+
+  <h2>Cancelación en cualquier momento</h2>
+  <ul>
+    <li>Puedes cancelar en cualquier momento desde tu panel o escribiendo a <a href={`mailto:${provider.email}`}>{provider.email}</a>.</li>
+    <li>Conservas el acceso hasta el final del periodo ya pagado.</li>
+  </ul>
+
+  <h2>Reembolso del periodo no usado</h2>
+  <ul>
+    <li>Plan mensual: si cancelas dentro de los primeros 7 días tras el cobro y no usaste servicios adicionales facturados aparte, reembolsamos el periodo pagado no usado en proporción a los días restantes.</li>
+    <li>Plan anual: si cancelas dentro de los primeros 30 días, reembolsamos el valor no usado en proporción a los meses restantes.</li>
+    <li>El reembolso se hace al medio de pago original, en un plazo máximo de 10 días hábiles.</li>
+    <li>El cargo del 2 % por adelantos ya cobrados no es reembolsable (corresponde a operaciones ya ejecutadas).</li>
+  </ul>
+
+  <h2>Excepciones</h2>
+  <ul>
+    <li>No hay reembolso cuando el servicio se usó más allá de los plazos anteriores.</li>
+    <li>No hay reembolso en caso de suspensión por uso indebido (ver <a href={withBase("/terminos")}>términos y condiciones</a>).</li>
+    <li>Los errores de facturación comprobables siempre se corrigen con reembolso o nota crédito.</li>
+  </ul>
+</LegalLayout>

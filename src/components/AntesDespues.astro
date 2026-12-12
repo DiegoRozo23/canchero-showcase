@@ -1,0 +1,62 @@
+---
+// Antes / Después: comparativa visual de 2 columnas, iconos grandes y etiquetas cortas (CSS/SVG).
+const antes = [
+  { label: "Choques", icon: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9.5 12.5l5 5M14.5 12.5l-5 5"/>' },
+  { label: "Adelanto perseguido", icon: '<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/>' },
+  { label: "Horas vacías", icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' },
+  { label: "Caja descuadrada", icon: '<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>' },
+];
+const despues = [
+  { label: "Agenda sin choques", icon: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/>' },
+  { label: "Adelanto online", icon: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>' },
+  { label: "Avisos automáticos", icon: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>' },
+  { label: "Caja cuadrada", icon: '<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/><path d="m9 12 2 2 4-4"/>' },
+];
+---
+
+<section id="producto" class="relative scroll-mt-20">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+    <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Del cuaderno al panel de Canchero</h2>
+
+    <div class="relative mt-10 grid items-stretch gap-5 md:grid-cols-2">
+      <span
+        class="absolute left-1/2 top-1/2 z-10 hidden h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-primary/50 bg-bg text-primary shadow-lg shadow-black/40 md:grid"
+        aria-hidden="true"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </span>
+
+      <article class="rounded-2xl border border-danger/40 bg-surface p-6">
+        <h3 class="text-xl font-extrabold">Antes: cuaderno y WhatsApp</h3>
+        <ul class="mt-6 space-y-4">
+          {
+            antes.map((item) => (
+              <li class="flex items-center gap-4">
+                <span class="grid h-12 w-12 shrink-0 place-items-center rounded-[12px] bg-danger/15 text-danger" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" set:html={item.icon} />
+                </span>
+                <span class="text-base font-bold text-muted">{item.label}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+
+      <article class="rounded-2xl border border-primary bg-surface p-6 shadow-xl shadow-primary/10">
+        <h3 class="text-xl font-extrabold text-primary">Después: Canchero</h3>
+        <ul class="mt-6 space-y-4">
+          {
+            despues.map((item) => (
+              <li class="flex items-center gap-4">
+                <span class="grid h-12 w-12 shrink-0 place-items-center rounded-[12px] bg-primary-soft text-primary" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" set:html={item.icon} />
+                </span>
+                <span class="text-base font-bold">{item.label}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>

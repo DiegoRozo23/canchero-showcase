@@ -1,0 +1,35 @@
+---
+import LegalLayout from "../components/LegalLayout.astro";
+import { withBase } from "../config";
+---
+
+<LegalLayout
+  title="Política de cookies — Canchero"
+  description="Qué cookies usa el sitio de Canchero (necesarias y analíticas), su finalidad y cómo desactivarlas."
+  path="/cookies"
+>
+  <h1 class="text-3xl font-extrabold">Política de cookies</h1>
+  <p class="mt-4 text-sm">Última actualización: diciembre de 2026. Este sitio usa un número mínimo de cookies para funcionar.</p>
+
+  <h2>Qué cookies usa este sitio</h2>
+  <ul>
+    <li><strong>Necesarias:</strong> imprescindibles para que el sitio y el checkout funcionen (seguridad, sesión y preferencias básicas).</li>
+    <li><strong>Analíticas:</strong> nos ayudan a entender, de forma agregada, qué páginas se visitan para mejorar el sitio.</li>
+  </ul>
+  <p class="mt-3">No usamos cookies publicitarias ni de rastreo entre sitios.</p>
+
+  <h2>Finalidad</h2>
+  <ul>
+    <li>Necesarias: que puedas navegar, registrar tus datos en el checkout y recibir el servicio.</li>
+    <li>Analíticas: medir visitas y errores para mejorar el contenido y el rendimiento.</li>
+  </ul>
+
+  <h2>Cómo desactivarlas</h2>
+  <ul>
+    <li>Desde la configuración de privacidad de tu navegador puedes bloquear o eliminar las cookies.</li>
+    <li>Si desactivas las necesarias, algunas funciones (como guardar tu progreso en el checkout) pueden dejar de operar.</li>
+    <li>Las cookies analíticas, si las desactivas, dejan de enviarnos estadísticas de uso anónimas.</li>
+  </ul>
+
+  <p class="mt-8 text-sm">Para cualquier duda sobre datos personales consulta la <a href={withBase("/privacidad")}>política de privacidad</a>.</p>
+</LegalLayout>

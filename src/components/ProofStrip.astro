@@ -1,0 +1,27 @@
+---
+// Tira de prueba: audiencia + 3 stats escaneables. Números marcados como ejemplo (*).
+const stats = [
+  { value: "+30", label: "turnos recuperados al mes*" },
+  { value: "24/7", label: "bot activo" },
+  { value: "7 días", label: "gratis" },
+];
+---
+
+<section aria-label="Para quién es Canchero" class="border-y border-line bg-surface/60">
+  <div class="mx-auto flex max-w-6xl flex-col flex-wrap items-center gap-6 px-4 py-8 sm:px-6 lg:flex-row lg:justify-between">
+    <p class="text-center text-base font-extrabold sm:text-lg lg:max-w-xs lg:text-left">
+      Hecho para <span class="text-primary">fútbol 5, pádel y tenis</span>
+    </p>
+    <dl class="grid w-full max-w-xl grid-cols-3 gap-4 text-center lg:text-left">
+      {
+        stats.map((s) => (
+          <div>
+            <dd class="tabular text-2xl font-black tracking-tight text-primary sm:text-3xl">{s.value}</dd>
+            <dt class="mt-0.5 text-xs font-medium text-muted sm:text-sm">{s.label}</dt>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="basis-full text-center text-xs text-muted lg:text-left">*Ejemplo típico.</p>
+  </div>
+</section>

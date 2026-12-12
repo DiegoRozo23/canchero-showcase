@@ -1,0 +1,1 @@
+import{i as e}from"./input-CMJCFXsc.js";import{g as t}from"./mock-api-CBLQc81y.js";import{u as n}from"./masks-4ILNhDA5.js";var r=e()(n(e=>({sedeActivaId:null,setSedeActivaId:t=>e({sedeActivaId:t}),reset:()=>e({sedeActivaId:null})}),{name:`canchas-sede-store`}));function i(){let{sedes:e}=t(),{sedeActivaId:n}=r();return e.find(e=>e.id===n)??e[0]??null}export{r as n,i as t};

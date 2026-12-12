@@ -1,0 +1,1 @@
+import{r as e}from"./label-CHsrLXPY.js";var t=5e3;function n({titulo:n,descripcion:r,onUndo:i}){return e(n,{description:r,duration:t,action:{label:`Deshacer`,onClick:()=>i()}})}export{n as t};

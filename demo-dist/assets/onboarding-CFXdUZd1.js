@@ -1,0 +1,1 @@
+import{_ as e}from"./button-Bpvn7hbE.js";import{t}from"./onboarding-page-BorHrYWU.js";import{t as n}from"./page-shell-axSHGBwf.js";var r=e(),i=()=>(0,r.jsx)(n,{children:(0,r.jsx)(t,{})});export{i as component};

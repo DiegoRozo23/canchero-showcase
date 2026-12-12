@@ -1,0 +1,73 @@
+# Showcase público (landing + demo, sin backend) en GitHub Pages.
+#
+# La landing se compila en CI con base `/canchero-showcase`. La demo del
+# dashboard (repo privado NobaraSoft/canchasFront) no es accesible desde
+# GitHub Actions sin un PAT dedicado, así que el workflow copia la demo
+# PRECONSTRUIDA versionada en `demo-dist/` (build local del SPA con
+# `--base=/canchero-showcase/demo/`) a `dist/demo/` del artifact, junto con
+# un `404.html` para el fallback de rutas del SPA. Ver README («Demo
+# preconstruida») para regenerarla.
+name: Deploy showcase a GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependencias de la landing
+        run: npm ci
+
+      - name: Build de la landing (base /canchero-showcase)
+        run: npm run build
+        env:
+          PUBLIC_BASE: /canchero-showcase
+          PUBLIC_SITE_URL: https://diegorozo23.github.io/canchero-showcase
+          PUBLIC_DEMO_URL: https://diegorozo23.github.io/canchero-showcase/demo/
+          # Sin backend: el checkout queda en modo demo (pago simulado, el
+          # onboarding falla con mensaje claro) y el panel apunta a la demo.
+          PUBLIC_PANEL_URL: https://diegorozo23.github.io/canchero-showcase/demo/
+          PUBLIC_ONBOARDING_API_URL: ""
+
+      - name: Copiar demo preconstruida a dist/demo (+ 404 SPA)
+        run: |
+          mkdir -p dist/demo
+          cp -r demo-dist/. dist/demo/
+          cp dist/demo/index.html dist/demo/404.html
+
+      - name: Subir artifact de Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy a GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,29 @@
+---
+// Features: grid de iconos grandes, solo título (sin descripciones).
+const features = [
+  { title: "Bot de WhatsApp 24/7", icon: '<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/>' },
+  { title: "Agenda sin choques", icon: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/>' },
+  { title: "Adelanto online al reservar", icon: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>' },
+  { title: "Recordatorios 24 h antes", icon: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>' },
+  { title: "Lista de espera", icon: '<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>' },
+  { title: "Caja y reportes", icon: '<path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/>' },
+];
+---
+
+<section id="funciones" class="scroll-mt-20 border-y border-line bg-surface/50">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+    <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Todo tu complejo, <span class="text-muted">sin perseguir a nadie</span></h2>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        features.map((f) => (
+          <article class="group rounded-2xl border border-line bg-bg p-6 text-center transition-colors hover:border-primary/60 hover:bg-surface">
+            <span class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-primary-soft text-primary transition-transform group-hover:scale-110" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" set:html={f.icon} />
+            </span>
+            <h3 class="mt-4 text-lg font-extrabold">{f.title}</h3>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

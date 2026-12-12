@@ -1,0 +1,81 @@
+---
+import "../styles/global.css";
+import { siteConfig, withBase } from "../config";
+import { PLANS, formatCOP } from "../lib/pricing";
+import ConsentBanner from "../components/ConsentBanner.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+}
+
+const {
+  title = `${siteConfig.name} — El software de tu complejo: canchas llenas y caja cuadrada`,
+  description = "Recupera turnos vacíos, cobra el adelanto y recuerda por WhatsApp. Para fútbol 5, pádel y tenis. 7 días gratis, sin tarjeta.",
+  path = "/",
+} = Astro.props;
+
+// `siteConfig.url` puede incluir subpath (GitHub Pages: ../../canchero-showcase),
+// así que canonical/OG se componen por concatenación, no con `new URL("/…", base)`
+// (que descartaría el subpath por ser ruta absoluta al origen).
+const siteBase = siteConfig.url.replace(/\/+$/, "");
+const canonical = `${siteBase}${path.startsWith("/") ? path : `/${path}`}`;
+const ogImage = `${siteBase}/og.svg`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: siteConfig.name,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  description,
+  offers: PLANS.map((p) => ({
+    "@type": "Offer",
+    name: p.name,
+    price: String(p.monthlyCOP),
+    priceCurrency: "COP",
+    description: `Precio mensual: ${formatCOP(p.monthlyCOP)} COP`,
+  })),
+};
+---
+
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    <link rel="canonical" href={canonical} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="min-h-screen bg-bg text-ink antialiased">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-black font-semibold"
+    >
+      Saltar al contenido
+    </a>
+    <slot />
+    <ConsentBanner />
+    <script>
+      // Delegación de clicks/FAQ vía data-analytics + init si ya aceptó antes.
+      // Sin provider/ID configurado o sin consentimiento, todo es no-op.
+      import { bindDataAnalytics, initAnalytics, readConsentPreference } from "../lib/analytics";
+      bindDataAnalytics();
+      if (readConsentPreference() === "accepted") initAnalytics();
+    </script>
+  </body>
+</html>

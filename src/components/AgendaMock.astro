@@ -1,0 +1,67 @@
+---
+// Mockup grande del hero: agenda del día en grilla con badges y barra de ocupación (100% CSS).
+const rows = [
+  { time: "16:00", c1: null, c2: { title: "Pádel Duarte", status: "Confirmado", tone: "confirmed" } },
+  { time: "17:00", c1: { title: "Los Parceros", status: "Adelanto pagado ✓", tone: "paid" }, c2: null },
+  { time: "18:00", c1: null, c2: { title: "Liga mixta", status: "Adelanto pagado ✓", tone: "paid" } },
+  { time: "19:00", c1: { title: "Semifinal", status: "3 en espera", tone: "wait" }, c2: { title: "Equipo visitante", status: "Avisado · 1 h", tone: "confirmed" } },
+  { time: "20:00", c1: { title: "Turno libre", status: "Se llena solo", tone: "wait" }, c2: null },
+] as const;
+
+const toneCls = {
+  paid: "border-primary/50 bg-primary/15 text-primary",
+  confirmed: "border-info/50 bg-info/15 text-info",
+  wait: "border-warning/50 bg-warning/15 text-warning",
+} as const;
+---
+
+<div
+  class="overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl shadow-black/60"
+  role="img"
+  aria-label="Agenda de hoy: cancha 1 y cancha 2 con turnos confirmados, adelantos pagados, lista de espera y avisos enviados. Ocupación del 87 por ciento"
+>
+  <div class="flex items-center justify-between border-b border-line px-4 py-3">
+    <p class="flex items-center gap-2 text-sm font-bold">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" class="text-primary"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Agenda · Hoy
+    </p>
+    <span class="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary">
+      <span class="live-dot h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true"></span>En vivo
+    </span>
+  </div>
+
+  <div class="p-4">
+    <div class="mb-4 rounded-[12px] border border-line bg-surface-2 px-3.5 py-3">
+      <div class="flex items-baseline justify-between gap-3">
+        <p class="text-xs font-bold text-muted">Ocupación hoy</p>
+        <p class="tabular text-lg font-black leading-none text-primary">87%</p>
+      </div>
+      <div class="mt-2 h-2.5 overflow-hidden rounded-full bg-line" aria-hidden="true">
+        <div class="h-full w-[87%] rounded-full bg-primary"></div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-[2.75rem_1fr_1fr] gap-2 pb-2 text-[11px] font-bold uppercase tracking-wide text-muted" aria-hidden="true">
+      <span>Hora</span><span>Cancha 1</span><span>Cancha 2</span>
+    </div>
+    <div class="space-y-2">
+      {
+        rows.map((r) => (
+          <div class="grid grid-cols-[2.75rem_1fr_1fr] items-stretch gap-2">
+            <span class="tabular self-center text-xs font-bold text-muted">{r.time}</span>
+            {[r.c1, r.c2].map((cell) =>
+              cell ? (
+                <span class:list={["min-w-0 rounded-[10px] border px-2.5 py-2", toneCls[cell.tone]]}>
+                  <span class="block truncate text-xs font-bold text-ink">{cell.title}</span>
+                  <span class="block text-[11px] font-semibold">{cell.status}</span>
+                </span>
+              ) : (
+                <span class="rounded-[10px] border border-dashed border-line px-2 py-2" aria-hidden="true">&nbsp;</span>
+              )
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>

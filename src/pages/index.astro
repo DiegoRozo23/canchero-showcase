@@ -1,0 +1,50 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Hero from "../components/Hero.astro";
+import ProofStrip from "../components/ProofStrip.astro";
+import AntesDespues from "../components/AntesDespues.astro";
+import LoQueRecuperas from "../components/LoQueRecuperas.astro";
+import Demo from "../components/Demo.astro";
+import Features from "../components/Features.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import Pagos from "../components/Pagos.astro";
+import PorQueCanchero from "../components/PorQueCanchero.astro";
+import Pricing from "../components/Pricing.astro";
+import Faq from "../components/Faq.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+---
+
+<Layout>
+  <Nav />
+  <main id="contenido">
+    <!-- Hero -->
+    <Hero />
+    <!-- Tira de prueba -->
+    <ProofStrip />
+    <!-- Antes / Después -->
+    <AntesDespues />
+    <!-- Lo que recuperas -->
+    <LoQueRecuperas />
+    <!-- Demo -->
+    <Demo />
+    <!-- Features -->
+    <Features />
+    <!-- Cómo funciona -->
+    <HowItWorks />
+    <!-- Pagos -->
+    <Pagos />
+    <!-- Por qué Canchero -->
+    <PorQueCanchero />
+    <!-- Precios -->
+    <Pricing />
+    <!-- FAQ -->
+    <Faq />
+  </main>
+  <!-- CTA final + Footer -->
+  <Footer />
+  <!-- Spacer para que la barra móvil no tape el footer -->
+  <div class="h-[4.5rem] md:hidden" aria-hidden="true"></div>
+  <MobileBar />
+</Layout>

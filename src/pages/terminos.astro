@@ -1,0 +1,80 @@
+---
+import LegalLayout from "../components/LegalLayout.astro";
+import { PLANS, formatCOP, annualTotalCOP } from "../lib/pricing";
+import { withBase } from "../config";
+---
+
+<LegalLayout
+  title="Términos y condiciones — Canchero"
+  description="Términos y condiciones del servicio SaaS de Canchero: planes, facturación, cancelación y responsabilidades."
+  path="/terminos"
+>
+  <h1 class="text-3xl font-extrabold">Términos y condiciones</h1>
+  <p class="mt-4 text-sm">Última actualización: diciembre de 2026. Al crear una cuenta o contratar Canchero aceptas estos términos.</p>
+
+  <h2>Descripción del servicio</h2>
+  <p>Canchero es una plataforma SaaS de gestión de reservas para complejos deportivos (fútbol 5, pádel, tenis y similares):</p>
+  <ul>
+    <li>Agenda de reservas y control de canchas por sede.</li>
+    <li>Bot de WhatsApp que reserva, cobra el adelanto y envía recordatorios.</li>
+    <li>Caja y reportes de ocupación e ingresos.</li>
+    <li>Cobro del adelanto por Nequi (manual), link de pago (Wompi/Bold) o efectivo, según elija cada complejo.</li>
+  </ul>
+
+  <h2>Planes y precios (en COP)</h2>
+  <p>Precios mensuales en pesos colombianos (COP), IVA no incluido:</p>
+  <ul>
+    {PLANS.map((p) => <li>{p.name}: <strong>{formatCOP(p.monthlyCOP)} COP/mes</strong> — {p.tagline}.</li>)}
+    <li>En los planes Pro y Enterprise aplica un cargo del 2 % sobre cada adelanto cobrado a través de la plataforma.</li>
+  </ul>
+
+  <h2>Facturación mensual y anual</h2>
+  <ul>
+    <li><strong>Mensual:</strong> se cobra el valor del plan cada mes.</li>
+    <li><strong>Anual:</strong> se cobra el equivalente a 10 meses por 12 (ahorro del 20 %). Ej.: Pro = {formatCOP(annualTotalCOP(PLANS[1].monthlyCOP))} COP al año.</li>
+    <li>Los pagos se procesan con proveedores externos (Wompi, Bold o Mercado Pago); Canchero no almacena datos de tarjetas.</li>
+    <li>Si un pago falla, el acceso se mantiene hasta el final del periodo pagado y se suspende luego de un periodo de gracia con aviso previo.</li>
+  </ul>
+
+  <h2>Prueba gratuita</h2>
+  <ul>
+    <li>7 días gratis, sin tarjeta, para probar el servicio.</li>
+    <li>Al vencer la prueba, elige un plan para continuar; no se hacen cobros automáticos sin tu autorización.</li>
+  </ul>
+
+  <h2>Uso aceptable</h2>
+  <ul>
+    <li>Usa el servicio de forma lícita y con datos verídicos de tu complejo y tus clientes.</li>
+    <li>No intentes vulnerar la seguridad, suplantar a terceros ni usar el bot para spam.</li>
+    <li>El incumplimiento puede llevar a la suspensión o terminación de la cuenta.</li>
+  </ul>
+
+  <h2>Cancelación</h2>
+  <ul>
+    <li>Puedes cancelar en cualquier momento desde tu panel o por correo.</li>
+    <li>Conservas el acceso hasta el final del periodo ya pagado.</li>
+    <li>Los detalles de reembolsos están en la <a href={withBase("/reembolsos")}>política de reembolsos</a>.</li>
+  </ul>
+
+  <h2>Propiedad intelectual</h2>
+  <ul>
+    <li>Canchero, su software, marca y contenidos son propiedad del prestador.</li>
+    <li>Tus datos y los de tus clientes siguen siendo tuyos; nos autorizas a tratarlos solo para prestar el servicio (ver <a href={withBase("/privacidad")}>política de privacidad</a>).</li>
+  </ul>
+
+  <h2>Limitación de responsabilidad</h2>
+  <ul>
+    <li>El servicio se presta "tal cual"; hacemos esfuerzos razonables de disponibilidad, sin garantizar operación ininterrumpida.</li>
+    <li>No respondemos por pérdidas derivadas de caídas de WhatsApp, pasarelas de pago u otros proveedores externos.</li>
+    <li>Nuestra responsabilidad total se limita al valor pagado por el servicio en los últimos 3 meses.</li>
+  </ul>
+
+  <h2>Modificaciones</h2>
+  <ul>
+    <li>Podemos actualizar estos términos y avisaremos con antelación razonable por correo o en la plataforma.</li>
+    <li>Si cambian los precios, el nuevo valor aplica desde el siguiente periodo de facturación.</li>
+  </ul>
+
+  <h2>Ley aplicable</h2>
+  <p>Estos términos se rigen por las leyes de la República de Colombia. Cualquier controversia se resolverá ante los jueces competentes en Colombia.</p>
+</LegalLayout>

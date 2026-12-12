@@ -1,0 +1,1 @@
+import{_ as e}from"./button-Bpvn7hbE.js";import{t}from"./page-shell-axSHGBwf.js";import{n}from"./lista-espera-SqTZhRv1.js";var r=e(),i=()=>(0,r.jsx)(t,{children:(0,r.jsx)(n,{})});export{i as component};

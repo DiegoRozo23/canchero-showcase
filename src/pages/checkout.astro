@@ -1,0 +1,270 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import { PLANS } from "../lib/pricing";
+import { trialMicrocopy, onboardingApiUrl, panelUrl, withBase } from "../config";
+
+const plansJson = JSON.stringify(
+  PLANS.map((p) => ({ id: p.id, name: p.name, monthlyCOP: p.monthlyCOP }))
+);
+// URLs del onboarding real (PUBLIC_ONBOARDING_API_URL / PUBLIC_PANEL_URL con
+// defaults locales en src/config.ts): el script las lee y llama a
+// POST {onboardingApiUrl}/onboarding/start al confirmar el pago simulado.
+const onboardingJson = JSON.stringify({ onboardingApiUrl, panelUrl });
+---
+
+<Layout
+  title="Completa tu compra — Canchero"
+  description="Resumen de tu plan Canchero y pago seguro (demo). Precios en COP, IVA no incluido."
+  path="/checkout"
+>
+  <Nav />
+  <main id="contenido" class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
+    <a href={withBase("/#precios")} class="text-sm font-semibold text-muted hover:text-primary">← Volver a precios</a>
+    <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">Completa tu compra</h1>
+    <p class="mt-2 text-muted">Demo de checkout: no se realiza ningún cobro real. Al confirmar creamos tu cuenta y te llevamos al panel para conectar tu WhatsApp.</p>
+    <p class="mt-4 inline-flex items-center gap-2 rounded-full border border-primary/50 bg-primary-soft px-3.5 py-1.5 text-sm font-bold text-primary">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" /></svg>
+      {trialMicrocopy}
+    </p>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-[1fr_380px]">
+      <!-- Formulario -->
+      <form id="checkout-form" class="rounded-2xl border border-line bg-surface p-6" novalidate>
+        <h2 class="font-extrabold text-lg">Tus datos</h2>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="f-name" class="mb-1.5 block text-sm font-semibold">Nombre completo</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Ej: Ana Ruiz" class="w-full rounded-[8px] border border-line bg-bg px-3.5 py-3 text-sm placeholder:text-muted/60 focus:border-primary focus:outline-none" aria-describedby="err-name" />
+            <p id="err-name" class="mt-1.5 hidden text-xs font-medium text-danger" role="alert"></p>
+          </div>
+          <div>
+            <label for="f-complex" class="mb-1.5 block text-sm font-semibold">Nombre del complejo</label>
+            <input id="f-complex" name="complex" type="text" autocomplete="organization" placeholder="Ej: Cancha Central" class="w-full rounded-[8px] border border-line bg-bg px-3.5 py-3 text-sm placeholder:text-muted/60 focus:border-primary focus:outline-none" aria-describedby="err-complex" />
+            <p id="err-complex" class="mt-1.5 hidden text-xs font-medium text-danger" role="alert"></p>
+          </div>
+          <div>
+            <label for="f-email" class="mb-1.5 block text-sm font-semibold">Correo electrónico</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" placeholder="nombre@correo.com" class="w-full rounded-[8px] border border-line bg-bg px-3.5 py-3 text-sm placeholder:text-muted/60 focus:border-primary focus:outline-none" aria-describedby="err-email" />
+            <p id="err-email" class="mt-1.5 hidden text-xs font-medium text-danger" role="alert"></p>
+          </div>
+          <div>
+            <label for="f-phone" class="mb-1.5 block text-sm font-semibold">WhatsApp (+57)</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="300 123 4567" class="w-full rounded-[8px] border border-line bg-bg px-3.5 py-3 text-sm placeholder:text-muted/60 focus:border-primary focus:outline-none" aria-describedby="err-phone hint-phone" />
+            <p id="hint-phone" class="mt-1.5 text-xs text-muted">Celular colombiano de 10 dígitos.</p>
+            <p id="err-phone" class="mt-1.5 hidden text-xs font-medium text-danger" role="alert"></p>
+          </div>
+        </div>
+        <div class="mt-6">
+          <label for="f-terms" class="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
+            <input id="f-terms" name="terms" type="checkbox" required class="mt-0.5 h-5 w-5 shrink-0 rounded border-line bg-bg accent-[#22c55e] focus:outline-none" aria-describedby="err-terms" />
+            <span>Acepto los <a href={withBase("/terminos")} target="_blank" rel="noopener noreferrer" class="font-bold text-primary hover:underline">términos y condiciones</a> y la <a href={withBase("/privacidad")} target="_blank" rel="noopener noreferrer" class="font-bold text-primary hover:underline">política de privacidad</a>.</span>
+          </label>
+          <p id="err-terms" class="mt-1.5 hidden text-xs font-medium text-danger" role="alert"></p>
+        </div>
+        <p id="err-onboarding" class="mt-6 hidden rounded-[8px] border border-danger/50 bg-danger/10 px-3.5 py-3 text-sm font-semibold text-danger" role="alert"></p>
+        <button id="pay-btn" type="submit" class="mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-[12px] bg-primary px-6 py-3.5 font-bold text-black transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto">
+          <span id="pay-btn-label">Pagar</span>
+        </button>
+        <p class="mt-3 text-xs text-muted">🔒 Pago simulado (demo): al confirmar creamos tu cuenta de Canchero y te redirigimos al panel. En producción aquí se abre la pasarela de Wompi o Mercado Pago.</p>
+      </form>
+
+      <!-- Resumen -->
+      <aside class="h-fit rounded-2xl border border-line bg-surface p-6" aria-label="Resumen de la orden">
+        <h2 class="font-extrabold text-lg">Resumen de tu plan</h2>
+        <div class="mt-4">
+          <label for="plan-select" class="mb-1.5 block text-sm font-semibold">Plan</label>
+          <select id="plan-select" class="w-full rounded-[8px] border border-line bg-bg px-3.5 py-3 text-sm focus:border-primary focus:outline-none">
+            {PLANS.map((p) => <option value={p.id}>{p.name} — {p.monthlyCOP.toLocaleString("es-CO")} COP/mes</option>)}
+          </select>
+        </div>
+        <div class="mt-4">
+          <span class="mb-1.5 block text-sm font-semibold" id="billing-label">Facturación</span>
+          <div class="grid grid-cols-2 gap-2" role="radiogroup" aria-labelledby="billing-label">
+            <button type="button" id="bill-monthly" role="radio" aria-checked="true" class="rounded-[8px] border border-primary bg-primary-soft px-3 py-2.5 text-sm font-bold text-primary">Mensual</button>
+            <button type="button" id="bill-annual" role="radio" aria-checked="false" class="rounded-[8px] border border-line px-3 py-2.5 text-sm font-bold text-muted hover:border-primary">Anual −20%</button>
+          </div>
+        </div>
+        <dl class="mt-5 space-y-2.5 border-t border-line pt-4 text-sm">
+          <div class="flex justify-between"><dt class="text-muted">Plan</dt><dd id="sum-plan" class="font-bold">Pro</dd></div>
+          <div class="flex justify-between"><dt class="text-muted">Periodo</dt><dd id="sum-billing" class="font-bold">Mensual</dd></div>
+          <div class="flex justify-between"><dt class="text-muted">Equivalente mensual</dt><dd id="sum-equiv" class="tabular font-bold">199.000 COP</dd></div>
+          <div class="flex justify-between border-t border-line pt-3 text-base"><dt class="font-bold">Total hoy</dt><dd id="sum-total" class="tabular font-extrabold text-primary">199.000 COP</dd></div>
+        </dl>
+        <p class="mt-3 text-xs leading-relaxed text-muted">Precios en COP, IVA no incluido. Pro/Enterprise: +2% por adelanto cobrado. Anual = 10 meses de 12 (2 meses gratis).</p>
+      </aside>
+    </div>
+
+    <!-- Éxito: solo se muestra tras crear la cuenta (POST /onboarding/start OK),
+         instantes antes de redirigir al panel; el enlace es el respaldo si la
+         redirección automática no ocurre. Si el onboarding falla, nunca se muestra. -->
+    <div id="success" class="mt-8 hidden rounded-2xl border border-primary/50 bg-primary-soft/40 p-8 text-center" role="status">
+      <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-primary text-2xl font-black text-black" aria-hidden="true">✓</span>
+      <h2 class="mt-4 text-2xl font-extrabold">¡Pago confirmado! 🎉</h2>
+      <p class="mt-2 text-muted">Tu cuenta quedó creada. Te redirigimos al panel para conectar tu WhatsApp y terminar la configuración de tu complejo.</p>
+      <p id="success-summary" class="mt-2 text-sm text-muted"></p>
+      <a id="success-panel-link" href="#" class="mt-6 inline-flex rounded-[12px] bg-primary px-5 py-3 font-bold text-black hover:bg-primary-hover">Ir al panel ahora</a>
+    </div>
+  </main>
+
+  <script id="plans-data" type="application/json" set:html={plansJson} />
+  <script id="onboarding-data" type="application/json" set:html={onboardingJson} />
+  <script>
+    import { track } from "../lib/analytics";
+    import { startOnboarding } from "../lib/onboarding";
+    const plans = JSON.parse(document.getElementById("plans-data").textContent);
+    const onboardingConfig = JSON.parse(document.getElementById("onboarding-data").textContent);
+    const params = new URLSearchParams(location.search);
+    const fmt = (n) => new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n).replace(/\s/g, " ");
+
+    let planId = ["starter", "pro", "enterprise"].includes(params.get("plan")) ? params.get("plan") : "pro";
+    let billing = params.get("billing") === "annual" ? "annual" : "monthly";
+
+    const planSelect = document.getElementById("plan-select");
+    const elPlan = document.getElementById("sum-plan");
+    const elBilling = document.getElementById("sum-billing");
+    const elEquiv = document.getElementById("sum-equiv");
+    const elTotal = document.getElementById("sum-total");
+    const btnM = document.getElementById("bill-monthly");
+    const btnA = document.getElementById("bill-annual");
+    const payLabel = document.getElementById("pay-btn-label");
+
+    function current() { return plans.find((p) => p.id === planId) || plans[1]; }
+    function total() { const p = current(); return billing === "annual" ? p.monthlyCOP * 10 : p.monthlyCOP; }
+    function equiv() { const p = current(); return billing === "annual" ? Math.round(p.monthlyCOP * 10 / 12) : p.monthlyCOP; }
+
+    function render() {
+      const p = current();
+      planSelect.value = planId;
+      elPlan.textContent = p.name;
+      elBilling.textContent = billing === "annual" ? "Anual (10 meses)" : "Mensual";
+      elEquiv.textContent = fmt(equiv()) + " /mes";
+      elTotal.textContent = fmt(total());
+      payLabel.textContent = "Pagar " + fmt(total());
+      const on = "rounded-[8px] border border-primary bg-primary-soft px-3 py-2.5 text-sm font-bold text-primary";
+      const off = "rounded-[8px] border border-line px-3 py-2.5 text-sm font-bold text-muted hover:border-primary";
+      btnM.className = billing === "monthly" ? on : off;
+      btnA.className = billing === "annual" ? on : off;
+      btnM.setAttribute("aria-checked", String(billing === "monthly"));
+      btnA.setAttribute("aria-checked", String(billing === "annual"));
+    }
+    planSelect.addEventListener("change", () => { planId = planSelect.value; render(); track("plan_select", { plan: planId, billing }); });
+    btnM.addEventListener("click", () => { billing = "monthly"; render(); track("plan_select", { plan: planId, billing }); });
+    btnA.addEventListener("click", () => { billing = "annual"; render(); track("plan_select", { plan: planId, billing }); });
+    render();
+    track("checkout_start", { plan: planId, billing });
+
+    // --- Validación (misma lógica que src/lib/pricing.ts, testeada con Vitest) ---
+    const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+    const validPhone = (v) => /^3\d{9}$/.test(v.replace(/[\s\-()]/g, "").replace(/^\+57/, "").replace(/^57(?=\d{10}$)/, ""));
+    const fields = {
+      name: document.getElementById("f-name"),
+      complex: document.getElementById("f-complex"),
+      email: document.getElementById("f-email"),
+      phone: document.getElementById("f-phone"),
+    };
+    const errors = {
+      name: document.getElementById("err-name"),
+      complex: document.getElementById("err-complex"),
+      email: document.getElementById("err-email"),
+      phone: document.getElementById("err-phone"),
+    };
+    const msgs = {
+      name: "Escribe tu nombre.",
+      complex: "Escribe el nombre de tu complejo.",
+      email: "Correo no válido (ej: nombre@correo.com).",
+      phone: "Celular colombiano no válido: 10 dígitos empezando por 3 (ej: 300 123 4567).",
+    };
+    function fieldError(key) {
+      const v = fields[key].value;
+      let bad = false;
+      if (key === "name" || key === "complex") bad = v.trim().length < 2;
+      if (key === "email") bad = !validEmail(v);
+      if (key === "phone") bad = !validPhone(v);
+      errors[key].textContent = bad ? msgs[key] : "";
+      errors[key].classList.toggle("hidden", !bad);
+      fields[key].setAttribute("aria-invalid", String(bad));
+      fields[key].classList.toggle("border-danger", bad);
+      return !bad;
+    }
+    Object.keys(fields).forEach((k) => fields[k].addEventListener("blur", () => fieldError(k)));
+
+    // --- Aceptación de términos (obligatoria antes de pagar) ---
+    const termsBox = document.getElementById("f-terms");
+    const termsErr = document.getElementById("err-terms");
+    function termsError() {
+      const bad = !termsBox.checked;
+      termsErr.textContent = bad ? "Acepta los términos y la política de privacidad para continuar." : "";
+      termsErr.classList.toggle("hidden", !bad);
+      termsBox.setAttribute("aria-invalid", String(bad));
+      return !bad;
+    }
+    termsBox.addEventListener("change", () => { if (termsBox.checked) termsError(); });
+
+    // Error de onboarding (cuenta no creada): visible en el formulario; la
+    // pantalla de éxito (#success) solo aparece en el camino OK, tras el cual
+    // redirigimos al panel ({panelUrl}/onboarding?tenantId=…&token=…).
+    const onboardingErr = document.getElementById("err-onboarding");
+    function showOnboardingError(message) {
+      onboardingErr.textContent = message;
+      onboardingErr.classList.remove("hidden");
+    }
+    function hideOnboardingError() {
+      onboardingErr.textContent = "";
+      onboardingErr.classList.add("hidden");
+    }
+
+    document.getElementById("checkout-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideOnboardingError();
+      const ok = Object.keys(fields).map(fieldError).every(Boolean);
+      const okTerms = termsError();
+      if (!ok) { document.querySelector(".border-danger")?.focus(); return; }
+      if (!okTerms) { termsBox.focus(); return; }
+      track("checkout_submit", { plan: planId, billing });
+      const btn = document.getElementById("pay-btn");
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Procesando pago…';
+
+      // Pago simulado confirmado: crear la cuenta real en el backend
+      // (POST {onboardingApiUrl}/onboarding/start). En éxito guarda
+      // {tenantId, token, expiresAt} en localStorage; abajo redirigimos.
+      const result = await startOnboarding(
+        {
+          nombreComplejo: fields.complex.value,
+          email: fields.email.value,
+          telefono: fields.phone.value,
+        },
+        { apiUrl: onboardingConfig.onboardingApiUrl, panelUrl: onboardingConfig.panelUrl },
+      );
+
+      if (!result.ok) {
+        // 400/429/red/sin URL: error claro en el formulario, sin éxito ni
+        // redirección; el botón vuelve para poder reintentar.
+        showOnboardingError(result.message);
+        btn.disabled = false;
+        btn.innerHTML = '<span id="pay-btn-label">Pagar ' + fmt(total()) + "</span>";
+        document.getElementById("err-onboarding").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      track("checkout_success", { plan: planId, billing });
+      document.getElementById("success-summary").textContent =
+        "Plan " + current().name + " · " + (billing === "annual" ? "Anual" : "Mensual") + " · Total " + fmt(total()) + " · " + fields.complex.value.trim();
+      document.getElementById("success-panel-link").href = result.redirectUrl;
+      document.getElementById("success").classList.remove("hidden");
+      document.getElementById("success").scrollIntoView({ behavior: "smooth", block: "center" });
+      // Cuenta creada: bloquear formulario, plan y facturación para que un
+      // segundo clic no genere otra cuenta (doble cobro en la pasarela real).
+      btn.disabled = true;
+      btn.innerHTML = '<span id="pay-btn-label">✓ Pago confirmado</span>';
+      Object.values(fields).forEach((f) => { f.disabled = true; });
+      termsBox.disabled = true;
+      planSelect.disabled = true;
+      btnM.disabled = true;
+      btnA.disabled = true;
+      // Al panel: el wizard continúa ahí (QR de WhatsApp, medio de pago, cierre).
+      window.location.href = result.redirectUrl;
+    });
+  </script>
+</Layout>

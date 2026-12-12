@@ -1,0 +1,64 @@
+---
+import LegalLayout from "../components/LegalLayout.astro";
+import { provider, withBase } from "../config";
+---
+
+<LegalLayout
+  title="Política de privacidad — Canchero"
+  description="Política de tratamiento de datos personales de Canchero conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013."
+  path="/privacidad"
+>
+  <h1 class="text-3xl font-extrabold">Política de privacidad</h1>
+  <p class="mt-4 text-sm">Última actualización: diciembre de 2026. Esta política describe el tratamiento de datos personales conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013.</p>
+
+  <h2>Responsable del tratamiento</h2>
+  <p>El prestador indicado en los <a href={withBase("/terminos")}>datos del prestador</a> al final de esta página es el responsable del tratamiento de los datos personales recolectados a través de Canchero.</p>
+
+  <h2>Finalidades</h2>
+  <ul>
+    <li>Prestar el servicio de reservas, cobro de adelantos y recordatorios por WhatsApp.</li>
+    <li>Gestionar cuentas, facturación y pagos del plan contratado.</li>
+    <li>Soporte, avisos del servicio y mejora de la plataforma.</li>
+    <li>Cumplir obligaciones legales y contractuales.</li>
+  </ul>
+
+  <h2>Datos recolectados</h2>
+  <ul>
+    <li>De los complejos: nombre, correo, WhatsApp y datos de facturación.</li>
+    <li>De los jugadores: nombre, WhatsApp y registro de reservas y adelantos.</li>
+    <li>Datos técnicos de uso de la plataforma y del sitio web.</li>
+    <li>No recolectamos datos sensibles ni almacenamos datos de tarjetas bancarias.</li>
+  </ul>
+
+  <h2>Derechos del titular (ARCO)</h2>
+  <p>Como titular puedes ejercer en cualquier momento tus derechos de:</p>
+  <ul>
+    <li><strong>Acceso:</strong> conocer qué datos personales tratamos.</li>
+    <li><strong>Rectificación:</strong> corregir datos inexactos o incompletos.</li>
+    <li><strong>Cancelación:</strong> solicitar la supresión de tus datos.</li>
+    <li><strong>Oposición:</strong> oponerte a determinados tratamientos.</li>
+  </ul>
+
+  <h2>Canales de atención</h2>
+  <ul>
+    <li>Correo: <a href={`mailto:${provider.email}`}>{provider.email}</a>.</li>
+    <li>Indica tu nombre, el derecho que ejerces y el número de WhatsApp asociado.</li>
+    <li>Responderemos dentro de los plazos legales (consultas: 10 días hábiles; reclamos: 15 días hábiles).</li>
+  </ul>
+
+  <h2>Transferencias a terceros</h2>
+  <ul>
+    <li>No vendemos datos personales.</li>
+    <li>Compartimos solo los datos necesarios con encargados de tratamiento: proveedores de pago (Wompi, Bold o Mercado Pago), WhatsApp/Meta, infraestructura en la nube y correo.</li>
+    <li>Estos encargados solo pueden usar los datos para prestar su servicio.</li>
+  </ul>
+
+  <h2>Retención y seguridad</h2>
+  <ul>
+    <li>Conservamos los datos mientras la cuenta esté activa y por el tiempo exigido por la ley.</li>
+    <li>Aplicamos controles de acceso, cifrado en tránsito y copias de respaldo.</li>
+    <li>Si cancelas tu cuenta, eliminamos o anonimizamos los datos personales salvo obligación legal en contrario.</li>
+  </ul>
+
+  <p class="mt-8 text-sm">Consulta también nuestra <a href={withBase("/cookies")}>política de cookies</a> y los <a href={withBase("/terminos")}>términos y condiciones</a>.</p>
+</LegalLayout>

@@ -1,0 +1,43 @@
+---
+// Mockup de agenda (panel) construido con HTML/CSS (sin imagen externa). Se usa en la demo.
+const bookings = [
+  { time: "18:00", team: "Los Parceros", status: "Adelanto pagado ✓", tone: "primary" },
+  { time: "19:30", team: "Pádel Duarte", status: "Confirmado", tone: "info" },
+  { time: "20:30", team: "Liga mixta", status: "Aviso 1 h enviado", tone: "info" },
+  { time: "21:00", team: "Semifinal torneo", status: "3 en espera", tone: "warning" },
+] as const;
+---
+
+<div class="overflow-hidden rounded-2xl border border-line bg-surface shadow-xl shadow-black/40" role="img" aria-label="Agenda de hoy con turnos confirmados, adelantos pagados y lista de espera">
+  <div class="flex items-center justify-between border-b border-line px-4 py-3">
+    <p class="flex items-center gap-2 text-sm font-bold">
+      <span class="live-dot h-2 w-2 rounded-full bg-primary" aria-hidden="true"></span>
+      Agenda · Hoy
+    </p>
+    <span class="rounded-full bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary">En vivo</span>
+  </div>
+  <div class="space-y-2.5 p-4">
+    {
+      bookings.map((b) => (
+        <div class="flex items-center justify-between gap-3 rounded-[12px] border border-line bg-surface-2 px-3.5 py-3">
+          <p class="tabular min-w-0 truncate text-sm font-bold">{b.time} · {b.team}</p>
+          <span
+            class:list={[
+              "shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold",
+              b.tone === "primary" && "bg-primary-soft text-primary",
+              b.tone === "warning" && "bg-warning/15 text-warning",
+              b.tone === "info" && "bg-info/15 text-info",
+            ]}
+          >
+            {b.status}
+          </span>
+        </div>
+      ))
+    }
+    <div class="grid grid-cols-3 gap-2.5 border-t border-line pt-4 text-center">
+      <div><p class="tabular text-lg font-black text-primary">87%</p><p class="text-[11px] text-muted">Ocupación</p></div>
+      <div><p class="tabular text-lg font-black text-primary">$480 mil</p><p class="text-[11px] text-muted">Adelantos</p></div>
+      <div><p class="tabular text-lg font-black text-primary">0</p><p class="text-[11px] text-muted">Choques</p></div>
+    </div>
+  </div>
+</div>

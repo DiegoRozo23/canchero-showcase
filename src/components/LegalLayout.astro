@@ -1,0 +1,45 @@
+---
+// Layout compartido de páginas legales: Nav + contenido (.legal) + datos del prestador (config) + Footer.
+import Layout from "../layouts/Layout.astro";
+import Nav from "./Nav.astro";
+import Footer from "./Footer.astro";
+import { provider } from "../config";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+}
+
+const { title, description, path } = Astro.props;
+
+const providerRows = [
+  { label: "Razón social", value: provider.razonSocial },
+  { label: "NIT", value: provider.nit },
+  { label: "Domicilio", value: provider.domicilio },
+  { label: "Teléfono", value: provider.telefono },
+  { label: "Correo", value: provider.email },
+];
+---
+
+<Layout title={title} description={description} path={path}>
+  <Nav />
+  <main id="contenido" class="legal mx-auto max-w-3xl px-4 py-14 sm:px-6">
+    <slot />
+    <section aria-label="Datos del prestador" class="provider-card mt-12 rounded-2xl border border-line bg-surface p-6">
+      <h2>Datos del prestador</h2>
+      <dl class="mt-4 grid gap-x-6 gap-y-2.5 text-sm sm:grid-cols-[140px_1fr]">
+        {
+          providerRows.map((r) => (
+            <>
+              <dt class="font-bold text-ink">{r.label}</dt>
+              <dd class="text-muted">{r.value}</dd>
+            </>
+          ))
+        }
+      </dl>
+      <p class="mt-4 text-xs">Datos pendientes de completar por el prestador antes del lanzamiento.</p>
+    </section>
+  </main>
+  <Footer />
+</Layout>

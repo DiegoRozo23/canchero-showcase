@@ -1,0 +1,40 @@
+---
+// Lo que recuperas: 3 números gigantes con etiqueta de 2 palabras (estimaciones de ejemplo).
+const cifras = [
+  {
+    value: "+30",
+    unit: "turnos recuperados",
+    icon: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/>',
+  },
+  {
+    value: "10 h",
+    unit: "horas ahorradas",
+    icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  },
+  {
+    value: "$600 mil",
+    unit: "adelantos cobrados",
+    icon: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+  },
+];
+---
+
+<section id="recuperas" class="scroll-mt-20 border-y border-line bg-surface/60">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+    <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Recuperas turnos, horas y adelantos</h2>
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {
+        cifras.map((c) => (
+          <article class="rounded-2xl border border-line bg-bg p-8 text-center">
+            <span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-primary-soft text-primary" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" set:html={c.icon} />
+            </span>
+            <p class="tabular mt-5 text-6xl font-black tracking-tight text-primary">{c.value}</p>
+            <h3 class="mt-2 text-lg font-extrabold">{c.unit}</h3>
+          </article>
+        ))
+      }
+    </div>
+    <p class="mt-6 text-center text-xs text-muted">*Ejemplo típico.</p>
+  </div>
+</section>
